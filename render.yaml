@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: visionkhata-ai-demo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:////tmp/visionkhata.db
+      - key: FACE_MATCH_THRESHOLD
+        value: "0.80"

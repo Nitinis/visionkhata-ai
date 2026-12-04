@@ -35,7 +35,7 @@ backend\.venv\Scripts\python scripts\smoke_test.py --url http://127.0.0.1:8000  
 - `DATABASE_URL`: SQLite by default; PostgreSQL via `postgresql+psycopg2://...` (`pip install psycopg2-binary`).
 - `SECURITY_CAM_URL`, `SHIRT_CAM_URL`: RTSP/HTTP/device index read by the backend. When unset, those modes fall back to the default webcam and the UI says so.
 - `FACE_MATCH_THRESHOLD`: cosine threshold, default 0.80.
-- Frontend: `mobile_app/.env` can set `VITE_API_URL` and `VITE_UPI_ID` (for the UPI QR).
+- Frontend: `mobile_app/.env` can set `VITE_API_BASE_URL` and `VITE_UPI_ID` (for the UPI QR). The legacy `VITE_API_URL` name remains supported.
 
 ## Demo without cameras
 
@@ -61,3 +61,16 @@ scripts/           smoke_test.py
 ```
 
 An extra `settlements` table records Udhaar repayments for the ledger.
+
+## Hosted demo (Render)
+
+The root `Dockerfile` builds the React app and serves it from FastAPI on the same origin. This keeps browser camera access on HTTPS and avoids production CORS setup.
+
+1. Push the project to GitHub.
+2. In Render, choose **New → Blueprint**, connect the repository, and deploy its `render.yaml`.
+3. Open the Render URL and verify `https://<service>.onrender.com/health` returns `{"status":"ok","service":"visionkhata-ai"}`.
+4. Open the root URL and try **Demo faces**, **Upload photo**, product search/manual barcode, local items, checkout modes, and **Khata**. The **Reset demo** button calls `POST /api/demo/reset`; `/docs` also exposes the API.
+
+The blueprint uses SQLite on the free service filesystem for a no-cost test build. That filesystem is ephemeral, so data may reset after a restart or redeploy; the app recreates its schema and seeds demo data at startup. For data that must persist, set `DATABASE_URL` to a PostgreSQL connection string instead. Standard `postgres://` and `postgresql://` URLs are normalized to the installed PostgreSQL driver.
+
+`VITE_API_BASE_URL` is a Vite build-time setting. It defaults to same-origin in production and `http://localhost:8000` during development; set it when building a separately hosted frontend.

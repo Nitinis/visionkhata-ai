@@ -5,4 +5,4 @@ python-dotenv>=1.0
 numpy>=1.26
 opencv-python-headless>=4.8,<5  # 5.x ships no Haar cascades
 httpx>=0.27
-# PostgreSQL: pip install psycopg2-binary and set DATABASE_URL in .env
+psycopg2-binary>=2.9,<3

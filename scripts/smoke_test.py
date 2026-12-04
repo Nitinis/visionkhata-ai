@@ -67,6 +67,10 @@ def call(method, path, body=None):
 print("VisionKhata smoke test")
 s, d = call("GET", "/health")
 check("health", s == 200 and d.get("status") == "ok")
+if not args.url and (ROOT / "mobile_app" / "dist" / "index.html").is_file():
+    response = _tc.get("/")
+    check("production frontend served at root",
+          response.status_code == 200 and '<div id="root"></div>' in response.text)
 
 s, d = call("POST", "/api/demo/reset")
 check("demo reset", s == 200)
@@ -154,6 +158,10 @@ s, d = call("POST", f"/api/families/{sharma['id']}/settle-udhaar", {})
 check("full settle -> 0", s == 200 and d["family"]["total_udhaar"] == 0)
 s, d = call("POST", "/api/checkout", {"items": cart, "payment_mode": "UPI"})
 check("UPI checkout w/o customer", s == 200 and d["upi_paid"] == expect and d["payment_status"] == "PAID")
+s, d = call("POST", "/api/checkout", {"items": cart, "payment_mode": "CASH"})
+check("CASH checkout", s == 200 and d["cash_paid"] == expect and d["payment_status"] == "PAID")
+s, d = call("POST", "/api/checkout", {"items": cart, "family_id": sharma["id"], "payment_mode": "UDHAAR"})
+check("UDHAAR checkout", s == 200 and d["udhaar_added"] == expect and d["family"]["total_udhaar"] == expect)
 
 # reset
 s, d = call("POST", "/api/demo/reset")

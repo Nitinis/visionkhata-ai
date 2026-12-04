@@ -1,4 +1,8 @@
-const BASE = import.meta.env.VITE_API_URL || 'http://localhost:8000'
+const BASE = (
+  import.meta.env.VITE_API_BASE_URL ||
+  import.meta.env.VITE_API_URL ||
+  (import.meta.env.DEV ? 'http://localhost:8000' : '')
+).trim().replace(/\/+$/, '')
 
 export async function api(path, { method = 'GET', body, signal } = {}) {
   let res
@@ -10,7 +14,7 @@ export async function api(path, { method = 'GET', body, signal } = {}) {
     })
   } catch (e) {
     if (e.name === 'AbortError') throw e
-    throw new Error('Cannot reach server. Is the backend running on port 8000?')
+    throw new Error('Cannot reach the VisionKhata server. Check your connection and try again.')
   }
   let data = {}
   try { data = await res.json() } catch { /* empty */ }

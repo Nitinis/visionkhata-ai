@@ -12,6 +12,7 @@ from fastapi import FastAPI, Request  # noqa: E402
 from fastapi.exceptions import RequestValidationError  # noqa: E402
 from fastapi.middleware.cors import CORSMiddleware  # noqa: E402
 from fastapi.responses import JSONResponse  # noqa: E402
+from fastapi.staticfiles import StaticFiles  # noqa: E402
 from starlette.exceptions import HTTPException as StarletteHTTPException  # noqa: E402
 
 from . import models  # noqa: E402,F401
@@ -64,3 +65,7 @@ def health():
 
 for r in (face.router, products.router, vision.router, billing.router, families.router, demo.router):
     app.include_router(r)
+
+frontend_dist = ROOT / "mobile_app" / "dist"
+if frontend_dist.is_dir():
+    app.mount("/", StaticFiles(directory=frontend_dist, html=True), name="frontend")
