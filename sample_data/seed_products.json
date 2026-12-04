@@ -1,0 +1,12 @@
+﻿[
+  {"name":"Aashirvaad Atta 5kg","category":"Grocery","price":265.0,"label_or_barcode":"8901725181221","is_local":false,"stock":60},
+  {"name":"Tata Salt 1kg","category":"Grocery","price":28.0,"label_or_barcode":"8904043901015","is_local":false,"stock":120},
+  {"name":"Fortune Sunflower Oil 1L","category":"Grocery","price":155.0,"label_or_barcode":"8906007720010","is_local":false,"stock":45},
+  {"name":"Parle-G Biscuits","category":"Snacks","price":10.0,"label_or_barcode":"8901719101045","is_local":false,"stock":200},
+  {"name":"Maggi 2-Minute Noodles","category":"Snacks","price":14.0,"label_or_barcode":"8901058852677","is_local":false,"stock":150},
+  {"name":"Amul Butter 100g","category":"Dairy","price":58.0,"label_or_barcode":"8901262010011","is_local":false,"stock":40},
+  {"name":"Tata Tea Gold 250g","category":"Beverages","price":135.0,"label_or_barcode":"8904043903231","is_local":false,"stock":50},
+  {"name":"Surf Excel Easy Wash 1kg","category":"Household","price":125.0,"label_or_barcode":"8901030689350","is_local":false,"stock":35},
+  {"name":"Loose Sugar (per kg)","category":"Loose","price":46.0,"label_or_barcode":null,"is_local":true,"stock":80},
+  {"name":"Loose Toor Dal (per kg)","category":"Loose","price":160.0,"label_or_barcode":null,"is_local":true,"stock":50}
+]

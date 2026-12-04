@@ -1,0 +1,8 @@
+fastapi>=0.110
+uvicorn>=0.29
+sqlalchemy>=2.0
+python-dotenv>=1.0
+numpy>=1.26
+opencv-python-headless>=4.8,<5  # 5.x ships no Haar cascades
+httpx>=0.27
+# PostgreSQL: pip install psycopg2-binary and set DATABASE_URL in .env
