@@ -51,6 +51,10 @@ backend\.venv\Scripts\python scripts\smoke_test.py --url http://127.0.0.1:8000  
 - Barcodes: browser `BarcodeDetector` with `@zxing/browser` fallback; the backend also decodes barcodes from counter frames (needs an OpenCV build with `cv2.barcode`, otherwise falls back to QR + manual/search).
 - Browsers only allow camera access on `localhost` or HTTPS.
 
+## PICO / WebSpatial Support
+
+The React frontend uses the WebSpatial React SDK as its Vite JSX runtime, with a spatial app manifest, `xr_main_scene` settings, and the `enable-xr` CSS opt-in. A readiness wrapper keeps the regular browser UI available when no WebSpatial runtime is present. Spatial behavior depends on a compatible host runtime and should be tested on the target device.
+
 ## Layout
 
 ```

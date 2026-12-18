@@ -1,0 +1,20 @@
+{
+  "name": "VisionKhata AI",
+  "short_name": "VisionKhata",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#047857",
+  "xr_main_scene": {
+    "type": "window",
+    "default_size": {
+      "width": 1280,
+      "height": 900
+    },
+    "resizability": {
+      "min_width": 480,
+      "min_height": 480
+    }
+  }
+}
