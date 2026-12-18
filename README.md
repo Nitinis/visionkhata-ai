@@ -20,6 +20,7 @@ npm run dev
 ```
 
 Open http://localhost:5173. API docs: http://localhost:8000/docs.
+To check that the backend is responding, run `Invoke-RestMethod http://127.0.0.1:8000/health` in PowerShell; it should return a healthy status.
 
 macOS/Linux: use `.venv/bin/python` instead of `.\.venv\Scripts\python`.
 
